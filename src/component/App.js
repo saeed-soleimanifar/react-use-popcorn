@@ -1,5 +1,6 @@
 import { useState } from "react";
 import NavBar from "./NavBar";
+import BoxContainer from "./BoxContainer";
 
 const tempMovieData = [
   {
@@ -66,6 +67,7 @@ export default function App() {
     <>
       <NavBar />
       <main className="main">
+        <BoxContainer />
         <div className="box">
           <button
             className="btn-toggle"
