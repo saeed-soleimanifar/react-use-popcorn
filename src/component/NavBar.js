@@ -1,4 +1,4 @@
-export default function NavBar() {
+export default function NavBar({ movies }) {
   return (
     <nav className="nav-bar">
       <div className="logo">
@@ -7,7 +7,7 @@ export default function NavBar() {
       </div>
       <input className="search" type="text" placeholder="search" id="search" />
       <p className="num-results">
-        Found <strong>XX</strong> results
+        Found <strong>{movies?.length || 0}</strong> results
       </p>
     </nav>
   );
