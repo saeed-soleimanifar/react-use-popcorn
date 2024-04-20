@@ -4,7 +4,7 @@ export default function MoviList({ movies }) {
       {movies?.map((movie) => (
         <li key={movie.imdbID}>
           <img src={movie.poster} alt={movie.title} />
-          <h3>{movie.Title}</h3>
+          <h3>{movie.title}</h3>
           <div>
             <p>
               <span>🗓️</span>
