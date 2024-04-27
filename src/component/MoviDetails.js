@@ -3,10 +3,15 @@ import StarRating from "./StarRating";
 
 const APIKey = "abb9e141";
 
-export default function MoviDetails({ selectedId, onCloseMovi }) {
+export default function MoviDetails({
+  selectedId,
+  onCloseMovi,
+  onAddToWatchList,
+}) {
   const [isLoading, setIsLoading] = useState(false);
   const [fetchError, setFetchError] = useState("");
   const [movi, setMovi] = useState({});
+  const [userRating, setUserRating] = useState(0);
 
   const base64Placeholder =
     "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"; // (A transparent 1x1 pixel)
@@ -81,7 +86,9 @@ export default function MoviDetails({ selectedId, onCloseMovi }) {
           }}
         />
         <div className="details-overview">
-          <h2>{title}</h2>
+          <h2>
+            {title} - {year}
+          </h2>
           <p>
             {released} &bull; {runtime}
           </p>
@@ -95,10 +102,32 @@ export default function MoviDetails({ selectedId, onCloseMovi }) {
       <section>
         <div
           className="rating"
-          style={{ paddingLeft: "40px", marginBottom: "20px" }}
+          style={{ paddingLeft: "30px", marginBottom: "20px" }}
         >
-          <StarRating maxRating={10} size={24} />
+          <StarRating maxRating={10} size={24} onSetRating={setUserRating} />
         </div>
+        {userRating > 0 && (
+          <div className="rating">
+            <button
+              className="btn-add"
+              onClick={() => {
+                const newWatchedMovie = {
+                  imdbID: selectedId,
+                  title, // Uses the local variable 'title' (lowercase)
+                  year, // Uses the local variable 'year'
+                  poster,
+                  imdbRating: Number(imdbRating),
+                  runtime: Number(runtime.split(" ").at(0)),
+                  userRating, // Clean "120 min" to 120
+                };
+
+                onAddToWatchList(newWatchedMovie);
+              }}
+            >
+              Add this movie to watch list
+            </button>
+          </div>
+        )}
         <p>
           <em>{plot}</em>
         </p>
