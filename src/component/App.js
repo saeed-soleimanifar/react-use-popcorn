@@ -55,7 +55,9 @@ export default function App() {
           );
           setMovies(uniqueMovies);
         } catch (err) {
-          setFetchError(err.message);
+          if (err.name !== "AbortError") {
+            setFetchError(err.message);
+          }
         } finally {
           setIsLoading(false);
         }
