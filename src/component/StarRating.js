@@ -1,4 +1,5 @@
 import { useState } from "react";
+import PropTypes from "prop-types";
 
 const containerStyle = {
   display: "flex",
@@ -17,10 +18,22 @@ const textStyle = {
   margin: "0",
 };
 
+StarRating.propTypes = {
+  maxRating: PropTypes.number,
+  defaultRating: PropTypes.number,
+  size: PropTypes.number,
+  color: PropTypes.string,
+  className: PropTypes.string,
+  messages: PropTypes.array,
+  onSetRating: PropTypes.func,
+};
+
 export default function StarRating({
   maxRating = 5,
   color = "#fcc419",
   size = 24,
+  className = "",
+  messages = [],
   defaultRating = 0,
   onSetRating,
 }) {
@@ -33,7 +46,7 @@ export default function StarRating({
   }
 
   return (
-    <div style={containerStyle}>
+    <div style={containerStyle} className={className}>
       <div style={starContainerStyle}>
         {Array.from({ length: maxRating }, (_, i) => {
           const starValue = i + 1;
@@ -52,7 +65,11 @@ export default function StarRating({
         })}
       </div>
       {/* Display tempRating while hovering, otherwise show the permanent rating */}
-      <p style={textStyle}>{tempRating || rating || ""}</p>
+      <p style={textStyle}>
+        {(messages?.length || 0) === maxRating && maxRating > 0
+          ? messages[tempRating ? tempRating - 1 : rating - 1]
+          : tempRating || rating || ""}
+      </p>
     </div>
   );
 }
