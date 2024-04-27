@@ -35,33 +35,52 @@ export default function App() {
   const [watchedMovies, setWatchedMovies] = useState(tempWatchedData);
   const [isLoading, setIsLoading] = useState(false);
   const [fetchError, setFetchError] = useState("");
+  const [searchQuery, setSearchQuery] = useState("");
 
-  useEffect(function () {
-    try {
+  function handleChangeSearchQuery(query) {
+    setSearchQuery(query);
+  }
+
+  useEffect(
+    function () {
       async function fetchMovies() {
-        setIsLoading(true);
-        setFetchError("");
-        const res = await fetch(
-          `http://www.omdbapi.com/?s=boys&apikey=${APIKey}`,
-        );
-        if (!res.ok) {
-          throw new Error("some thing went wrong with fetching movies");
+        try {
+          setIsLoading(true);
+          setFetchError("");
+          const res = await fetch(
+            `http://www.omdbapi.com/?s=${searchQuery}&apikey=${APIKey}`,
+          );
+          if (!res.ok)
+            throw new Error("some thing went wrong with fetching movies");
+
+          const data = await res.json();
+
+          // Handle OMDb specific errors
+          if (data.Response === "False") throw new Error(data.Error);
+          setMovies(data.Search);
+        } catch (err) {
+          setFetchError(err.message);
+        } finally {
+          setIsLoading(false);
         }
-        const data = await res.json();
-        setMovies(data.Search);
-        setIsLoading(false);
+      }
+      if (searchQuery.length < 3) {
+        setMovies([]);
+        setFetchError("");
+        return;
       }
       fetchMovies();
-    } catch (err) {
-      setFetchError(err);
-    } finally {
-      setIsLoading(false);
-    }
-  }, []);
+    },
+    [searchQuery],
+  );
 
   return (
     <>
-      <NavBar />
+      <NavBar
+        movies={movies}
+        searchQuery={searchQuery}
+        onQueryChange={handleChangeSearchQuery}
+      />
       <main className="main">
         <BoxContainer>
           <MoviList
