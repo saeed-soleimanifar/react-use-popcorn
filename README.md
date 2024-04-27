@@ -1,70 +1,80 @@
-# Getting Started with Create React App
+# 🎬 PopcornTime: Movie Search & Watchlist
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A dynamic React application that allows users to search for movies using the **OMDb API**, rate them with a custom interactive star system, and manage a personal "To-Watch" list.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## 🚀 Key Features
 
-### `npm start`
+- **Real-time Search:** Search for movies as you type with built-in protection against race conditions.
+- **Custom Star Rating:** A reusable interactive component for personal movie evaluation.
+- **Data Sanitization:** Automatically filters out duplicate entries and handles missing image posters gracefully.
+- **Watchlist Management:** Add movies to your list with specific metadata (personal rating, IMDB score, runtime) and remove them as needed.
+- **Robust Error Handling:** Custom handling for network errors, API-specific failures (e.g., "Movie not found"), and image load failures.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+---
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 🛠️ Technical Highlights
 
-### `npm test`
+### ⚡ Performance & Optimization
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- **AbortController:** Implemented inside `useEffect` to cancel pending API requests during fast typing, preventing memory leaks and race conditions.
+- **Early Returns:** Used throughout components to maintain "Clean Code" standards and avoid nested ternary operators.
+- **Efficient State Management:** Utilized "Lifting State Up" to sync data between the search results, movie details, and the global watchlist.
 
-### `npm run build`
+### 🛡️ Data Integrity
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- **Deduplication:** Uses a `Map` object to ensure the movie list contains only unique `imdbID` entries.
+- **Image Fallbacks:** Custom `onError` handlers combined with local asset checks to prevent "infinite loop" crashes if a fallback image is missing.
+- **Type Casting:** Sanitizes API strings into usable numbers (e.g., converting `"120 min"` to `120`) for calculations in the summary.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+---
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 📦 Installation & Setup
 
-### `npm run eject`
+1.  **Clone the repository:**
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+    ```bash
+    git clone [https://github.com/your-username/popcorntime.git](https://github.com/your-username/popcorntime.git)
+    ```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+2.  **Install dependencies:**
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+    ```bash
+    npm install
+    ```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+3.  **Add your API Key:**
+    Replace the `APIKey` constant in `App.js` and `MoviDetails.js` with your [OMDb API Key](http://www.omdbapi.com/apikey.aspx).
 
-## Learn More
+4.  **Start the app:**
+    ```bash
+    npm start
+    ```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+---
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## 📁 Project Structure
 
-### Code Splitting
+| Component               | Responsibility                                           |
+| :---------------------- | :------------------------------------------------------- |
+| **App.js**              | Main state hub (Search, Watchlist, Selection).           |
+| **MoviDetails.js**      | Fetches and displays detailed info for a single movie.   |
+| **MoviList.js**         | Renders the search results with loading/error states.    |
+| **StarRating.js**       | Reusable logic for the 1-10 star rating system.          |
+| **ToWatchMovieList.js** | Manages the display and deletion of user-tracked movies. |
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+---
 
-### Analyzing the Bundle Size
+## 📝 Learnings
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+This project served as a deep dive into:
 
-### Making a Progressive Web App
+- Asynchronous JavaScript and the `fetch` API.
+- The `useEffect` lifecycle and importance of cleanup functions.
+- Handling the "Objects are not valid as a React child" error through proper state shaping.
+- The difference between function references and inline arrow functions in event handlers.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+---
 
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+_Enjoy tracking your cinema journey!_ 🍿
