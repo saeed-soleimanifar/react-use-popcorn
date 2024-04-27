@@ -32,6 +32,11 @@ export default function App() {
     setWatchedMovies([...watchedMovies, movi]);
     handleCloseMovi();
   }
+  function handleDeleteWatched(id) {
+    setWatchedMovies((WatchedSummery) =>
+      WatchedSummery.filter((movie) => movie.imdbID !== id),
+    );
+  }
 
   useEffect(
     function () {
@@ -100,7 +105,12 @@ export default function App() {
             />
           )}
           {!selectedId && <WatchedSummery movies={watchedMovies} />}
-          {!selectedId && <ToWatchMovieList movies={watchedMovies} />}
+          {!selectedId && (
+            <ToWatchMovieList
+              movies={watchedMovies}
+              onDeleteWatched={handleDeleteWatched}
+            />
+          )}
         </BoxContainer>
       </main>
     </>

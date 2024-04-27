@@ -1,14 +1,18 @@
-export default function ToWatchMovieList({ movies = [] }) {
+export default function ToWatchMovieList({ movies = [], onDeleteWatched }) {
   return (
     <ul className="list">
       {movies?.map((movie) => (
-        <MovieItem key={movie.imdbID} movie={movie} />
+        <MovieItem
+          key={movie.imdbID}
+          movie={movie}
+          onDeleteWatched={onDeleteWatched}
+        />
       ))}
     </ul>
   );
 }
 
-function MovieItem({ movie }) {
+function MovieItem({ movie, onDeleteWatched }) {
   console.log(movie);
   return (
     <li key={movie?.imdbID}>
@@ -27,6 +31,15 @@ function MovieItem({ movie }) {
           <span>⏳</span>
           <span>{movie.runtime} min</span>
         </p>
+
+        {onDeleteWatched && (
+          <button
+            className="btn-delete"
+            onClick={() => onDeleteWatched(movie.imdbID)}
+          >
+            X
+          </button>
+        )}
       </div>
     </li>
   );
