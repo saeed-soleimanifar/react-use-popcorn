@@ -33,12 +33,30 @@ const APIKey = "abb9e141";
 export default function App() {
   const [movies, setMovies] = useState([]);
   const [watchedMovies, setWatchedMovies] = useState(tempWatchedData);
+  const [isLoading, setIsLoading] = useState(false);
+  const [fetchError, setFetchError] = useState("");
 
-  useEffect(function getDataOfSite() {
-    fetch(`http://www.omdbapi.com/?s=boys&apikey=${APIKey}`)
-      .then((res) => res.json())
-      // .then((data) => console.log(data.Search));
-      .then((data) => setMovies(data.Search));
+  useEffect(function () {
+    try {
+      async function fetchMovies() {
+        setIsLoading(true);
+        setFetchError("");
+        const res = await fetch(
+          `http://www.omdbapi.com/?s=boys&apikey=${APIKey}`,
+        );
+        if (!res.ok) {
+          throw new Error("some thing went wrong with fetching movies");
+        }
+        const data = await res.json();
+        setMovies(data.Search);
+        setIsLoading(false);
+      }
+      fetchMovies();
+    } catch (err) {
+      setFetchError(err);
+    } finally {
+      setIsLoading(false);
+    }
   }, []);
 
   return (
@@ -46,7 +64,11 @@ export default function App() {
       <NavBar />
       <main className="main">
         <BoxContainer>
-          <MoviList movies={movies} />
+          <MoviList
+            movies={movies}
+            isLoading={isLoading}
+            fetchError={fetchError}
+          />
         </BoxContainer>
         <BoxContainer>
           <WatchedSummery movies={movies} />
