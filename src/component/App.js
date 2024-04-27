@@ -64,7 +64,7 @@ export default function App() {
           <MoviList movies={movies} />
         </BoxContainer>
         <BoxContainer>
-          <WatchedSummery />
+          <WatchedSummery movies={movies} />
           <ToWatchMoviList movies={watchedMovies} />
         </BoxContainer>
       </main>

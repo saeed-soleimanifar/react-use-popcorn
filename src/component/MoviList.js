@@ -1,4 +1,4 @@
-export default function MoviList({ movies }) {
+export default function MoviList({ movies = [] }) {
   return (
     <ul className="list">
       {movies?.map((movie) => (

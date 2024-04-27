@@ -1,4 +1,4 @@
-export default function ToWatchMoviList({ movies }) {
+export default function ToWatchMoviList({ movies = [] }) {
   return (
     <ul className="list">
       {movies?.map((movie) => (

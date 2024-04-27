@@ -1,4 +1,4 @@
-export default function WatchedSummery({ movies }) {
+export default function WatchedSummery({ movies = [] }) {
   // 1. Calculate the count once
   const count = movies?.length ?? 0;
 
