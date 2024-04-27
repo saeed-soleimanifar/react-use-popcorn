@@ -4,6 +4,7 @@ import BoxContainer from "./BoxContainer";
 import MoviList from "./MoviList";
 import WatchedSummery from "./WatchedSummery";
 import ToWatchMoviList from "./ToWatchMoviList";
+import MoviDetails from "./MoviDetails";
 
 const tempWatchedData = [
   {
@@ -36,19 +37,30 @@ export default function App() {
   const [isLoading, setIsLoading] = useState(false);
   const [fetchError, setFetchError] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
+  const [selectedId, setSelectedId] = useState(null);
 
   function handleChangeSearchQuery(query) {
     setSearchQuery(query);
   }
 
+  function handleSelectMovi(id) {
+    setSelectedId(id === selectedId ? null : id);
+  }
+
+  function handleCloseMovi() {
+    setSelectedId(null);
+  }
+
   useEffect(
     function () {
+      const controller = new AbortController();
       async function fetchMovies() {
         try {
           setIsLoading(true);
           setFetchError("");
           const res = await fetch(
             `http://www.omdbapi.com/?s=${searchQuery}&apikey=${APIKey}`,
+            { signal: controller.signal },
           );
           if (!res.ok)
             throw new Error("some thing went wrong with fetching movies");
@@ -57,7 +69,10 @@ export default function App() {
 
           // Handle OMDb specific errors
           if (data.Response === "False") throw new Error(data.Error);
-          setMovies(data.Search);
+          const uniqueMovies = Array.from(
+            new Map(data.Search.map((movie) => [movie.imdbID, movie])).values(),
+          );
+          setMovies(uniqueMovies);
         } catch (err) {
           setFetchError(err.message);
         } finally {
@@ -70,6 +85,9 @@ export default function App() {
         return;
       }
       fetchMovies();
+      return function () {
+        controller.abort();
+      };
     },
     [searchQuery],
   );
@@ -87,11 +105,19 @@ export default function App() {
             movies={movies}
             isLoading={isLoading}
             fetchError={fetchError}
+            onMoviSelect={handleSelectMovi}
           />
         </BoxContainer>
+
         <BoxContainer>
-          <WatchedSummery movies={movies} />
-          <ToWatchMoviList movies={watchedMovies} />
+          {selectedId && (
+            <MoviDetails
+              selectedId={selectedId}
+              onCloseMovi={handleCloseMovi}
+            />
+          )}
+          {!selectedId && <WatchedSummery movies={movies} />}
+          {!selectedId && <ToWatchMoviList movies={watchedMovies} />}
         </BoxContainer>
       </main>
     </>
