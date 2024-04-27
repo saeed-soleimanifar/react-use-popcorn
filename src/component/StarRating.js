@@ -4,13 +4,13 @@ import PropTypes from "prop-types";
 const containerStyle = {
   display: "flex",
   alignItems: "center",
-  gap: "16px",
+  gap: "15px",
 };
 
 const starContainerStyle = {
   display: "flex",
   alignItems: "center",
-  gap: "16px",
+  gap: "0px",
 };
 
 const textStyle = {
@@ -35,7 +35,7 @@ export default function StarRating({
   className = "",
   messages = [],
   defaultRating = 0,
-  onSetRating,
+  onSetRating = () => {},
 }) {
   const [rating, setRating] = useState(defaultRating);
   const [tempRating, setTempRating] = useState(0);
@@ -44,7 +44,6 @@ export default function StarRating({
     setRating(rate);
     onSetRating(rate);
   }
-
   return (
     <div style={containerStyle} className={className}>
       <div style={starContainerStyle}>
